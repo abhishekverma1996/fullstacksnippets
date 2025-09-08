@@ -1,0 +1,336 @@
+{
+  // GraphQL Query
+  "GraphQL Query": {
+    "prefix": "graphqlquery",
+    "body": [
+      "query {",
+      "  ${1:fieldName} {",
+      "    ${2:subFieldName}",
+      "  }",
+      "}"
+    ],
+    "description": "Basic GraphQL query"
+  },
+  
+  // GraphQL Mutation
+  "GraphQL Mutation": {
+    "prefix": "graphqlmutation",
+    "body": [
+      "mutation {",
+      "  ${1:mutationName}(${2:input}) {",
+      "    ${3:fieldName}",
+      "  }",
+      "}"
+    ],
+    "description": "Basic GraphQL mutation"
+  },
+  
+  // GraphQL Subscription
+  "GraphQL Subscription": {
+    "prefix": "graphqlsubscription",
+    "body": [
+      "subscription {",
+      "  ${1:subscriptionName} {",
+      "    ${2:fieldName}",
+      "  }",
+      "}"
+    ],
+    "description": "Basic GraphQL subscription"
+  },
+  
+  // GraphQL Schema Definition
+  "GraphQL Schema": {
+    "prefix": "graphqlschema",
+    "body": [
+      "const { GraphQLObjectType, GraphQLSchema, GraphQLString } = require('graphql');",
+      "",
+      "const QueryType = new GraphQLObjectType({",
+      "  name: 'Query',",
+      "  fields: {",
+      "    ${1:fieldName}: { type: GraphQLString }",
+      "  }",
+      "});",
+      "",
+      "const schema = new GraphQLSchema({",
+      "  query: QueryType",
+      "});",
+      "",
+      "module.exports = schema;"
+    ],
+    "description": "Basic GraphQL Schema definition"
+  },
+  
+  // GraphQL Resolver
+  "GraphQL Resolver": {
+    "prefix": "graphqlresolver",
+    "body": [
+      "const ${1:ResolverName} = {",
+      "  ${2:fieldName}: () => {",
+      "    return ${3:someData};",
+      "  }",
+      "};",
+      "",
+      "module.exports = ${1:ResolverName};"
+    ],
+    "description": "Basic GraphQL resolver"
+  },
+  
+  // GraphQL Resolver with Parameters
+  "GraphQL Resolver with Params": {
+    "prefix": "graphqlresolverparams",
+    "body": [
+      "const ${1:ResolverName} = {",
+      "  ${2:fieldName}: (parent, args) => {",
+      "    const { ${3:argName} } = args;",
+      "    return ${4:someData}(${3:argName});",
+      "  }",
+      "};",
+      "",
+      "module.exports = ${1:ResolverName};"
+    ],
+    "description": "GraphQL resolver with parameters"
+  },
+  
+  // GraphQL Query with Variables
+  "GraphQL Query with Variables": {
+    "prefix": "graphqlqueryvars",
+    "body": [
+      "query(${1:variables}) {",
+      "  ${2:fieldName}(${3:args}) {",
+      "    ${4:subFieldName}",
+      "  }",
+      "}"
+    ],
+    "description": "GraphQL query with variables"
+  },
+  
+  // GraphQL Mutation with Variables
+  "GraphQL Mutation with Variables": {
+    "prefix": "graphqlmutationvars",
+    "body": [
+      "mutation(${1:variables}) {",
+      "  ${2:mutationName}(${3:input}) {",
+      "    ${4:fieldName}",
+      "  }",
+      "}"
+    ],
+    "description": "GraphQL mutation with variables"
+  },
+  
+  // GraphQL Query with Aliases
+  "GraphQL Query with Aliases": {
+    "prefix": "graphqlqueryalias",
+    "body": [
+      "query {",
+      "  ${1:aliasName}: ${2:fieldName} {",
+      "    ${3:subFieldName}",
+      "  }",
+      "}"
+    ],
+    "description": "GraphQL query with aliases"
+  },
+  
+  // GraphQL Mutation with Aliases
+  "GraphQL Mutation with Aliases": {
+    "prefix": "graphqlmutationalias",
+    "body": [
+      "mutation {",
+      "  ${1:aliasName}: ${2:mutationName}(${3:input}) {",
+      "    ${4:fieldName}",
+      "  }",
+      "}"
+    ],
+    "description": "GraphQL mutation with aliases"
+  },
+  
+  // GraphQL Fragment
+  "GraphQL Fragment": {
+    "prefix": "graphqlfragment",
+    "body": [
+      "fragment ${1:fragmentName} on ${2:ObjectType} {",
+      "  ${3:fieldName}",
+      "}"
+    ],
+    "description": "GraphQL fragment"
+  },
+  
+  // GraphQL Input Type
+  "GraphQL Input Type": {
+    "prefix": "graphqlinput",
+    "body": [
+      "const { GraphQLInputObjectType, GraphQLString } = require('graphql');",
+      "",
+      "const ${1:InputName} = new GraphQLInputObjectType({",
+      "  name: '${1:InputName}',",
+      "  fields: {",
+      "    ${2:field}: { type: GraphQLString }",
+      "  }",
+      "});"
+    ],
+    "description": "Define a GraphQL input object type"
+  },
+  
+  // GraphQL Enum
+  "GraphQL Enum": {
+    "prefix": "graphqlenum",
+    "body": [
+      "const { GraphQLEnumType } = require('graphql');",
+      "",
+      "const ${1:StatusEnum} = new GraphQLEnumType({",
+      "  name: '${1:StatusEnum}',",
+      "  values: {",
+      "    ${2:ACTIVE}: { value: 'ACTIVE' },",
+      "    ${3:INACTIVE}: { value: 'INACTIVE' }",
+      "  }",
+      "});"
+    ],
+    "description": "Define a GraphQL enum type"
+  },
+  
+  // GraphQL Union
+  "GraphQL Union": {
+    "prefix": "graphqlunion",
+    "body": [
+      "const { GraphQLUnionType } = require('graphql');",
+      "",
+      "const ${1:SearchResult} = new GraphQLUnionType({",
+      "  name: '${1:SearchResult}',",
+      "  types: [${2:TypeA}, ${3:TypeB}],",
+      "  resolveType: (value) => value.${4:kind} === '${5:A}' ? ${2:TypeA} : ${3:TypeB},",
+      "});"
+    ],
+    "description": "Define a GraphQL union type"
+  },
+  
+  // GraphQL Interface
+  "GraphQL Interface": {
+    "prefix": "graphqlinterface",
+    "body": [
+      "const { GraphQLInterfaceType } = require('graphql');",
+      "",
+      "const ${1:Node} = new GraphQLInterfaceType({",
+      "  name: '${1:Node}',",
+      "  fields: { id: { type: ${2:GraphQLID} } },",
+      "  resolveType: (value) => ${3:ConcreteType}",
+      "});"
+    ],
+    "description": "Define a GraphQL interface"
+  },
+  
+  // GraphQL Context Usage in Resolver
+  "GraphQL Resolver with Context": {
+    "prefix": "graphqlcontext",
+    "body": [
+      "const resolvers = {",
+      "  Query: {",
+      "    ${1:me}: (parent, args, context) => {",
+      "      const { ${2:user} } = context;",
+      "      return ${2:user};",
+      "    }",
+      "  }",
+      "};",
+      "",
+      "module.exports = resolvers;"
+    ],
+    "description": "Resolver accessing request context"
+  },
+  
+  // GraphQL Directives Usage
+  "GraphQL Directive Include/Skip": {
+    "prefix": "graphqldirective",
+    "body": [
+      "query(${1:$cond}: Boolean!) {",
+      "  ${2:user}(id: ${3:1}) {",
+      "    name @include(if: ${1:$cond})",
+      "    email @skip(if: ${1:$cond})",
+      "  }",
+      "}"
+    ],
+    "description": "Use built-in @include and @skip directives"
+  },
+  
+  // GraphQL Schema with Types
+  "GraphQL Schema with Types": {
+    "prefix": "graphqlschematypes",
+    "body": [
+      "const { GraphQLObjectType, GraphQLSchema, GraphQLString, GraphQLInt } = require('graphql');",
+      "",
+      "const UserType = new GraphQLObjectType({",
+      "  name: 'User',",
+      "  fields: {",
+      "    id: { type: GraphQLInt },",
+      "    name: { type: GraphQLString }",
+      "  }",
+      "});",
+      "",
+      "const QueryType = new GraphQLObjectType({",
+      "  name: 'Query',",
+      "  fields: {",
+      "    user: {",
+      "      type: UserType,",
+      "      resolve: () => {",
+      "        return { id: 1, name: 'John Doe' };",
+      "      }",
+      "    }",
+      "  }",
+      "});",
+      "",
+      "const schema = new GraphQLSchema({",
+      "  query: QueryType",
+      "});",
+      "",
+      "module.exports = schema;"
+    ],
+    "description": "GraphQL Schema with Types"
+  },
+  
+  // GraphQL Subscription Resolver
+  "GraphQL Subscription Resolver": {
+    "prefix": "graphqlsubscriptionresolver",
+    "body": [
+      "const { PubSub } = require('graphql-subscriptions');",
+      "const pubsub = new PubSub();",
+      "",
+      "const ${1:subscriptionName} = {",
+      "  ${2:subscriptionField}: {",
+      "    subscribe: () => pubsub.asyncIterator(['${3:eventName}'])",
+      "  }",
+      "};",
+      "",
+      "module.exports = ${1:subscriptionName};"
+    ],
+    "description": "GraphQL Subscription Resolver"
+  },
+  
+  // GraphQL Query with Nested Fields
+  "GraphQL Query with Nested Fields": {
+    "prefix": "graphqlquerynested",
+    "body": [
+      "query {",
+      "  ${1:fieldName} {",
+      "    ${2:subField1}",
+      "    ${3:subField2} {",
+      "      ${4:subSubField}",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "description": "GraphQL query with nested fields"
+  },
+  
+  // GraphQL Mutation with Nested Fields
+  "GraphQL Mutation with Nested Fields": {
+    "prefix": "graphqlmutationnested",
+    "body": [
+      "mutation {",
+      "  ${1:mutationName}(${2:input}) {",
+      "    ${3:fieldName} {",
+      "      ${4:subField1}",
+      "      ${5:subField2}",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "description": "GraphQL mutation with nested fields"
+  }
+}

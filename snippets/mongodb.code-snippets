@@ -1,0 +1,320 @@
+{
+    //  MongoDB Connection Setup
+    "MongoDB Connection Setup": {
+        "prefix": "mongodbconnect",
+        "body": [
+            "const mongoose = require('mongoose');",
+            "",
+            "mongoose.connect('mongodb://localhost:27017/mydb', {",
+            "  useNewUrlParser: true,",
+            "  useUnifiedTopology: true",
+            "})",
+            "  .then(() => console.log('Connected to MongoDB'))",
+            "  .catch((err) => console.log('Error connecting to MongoDB:', err));"
+        ],
+        "description": "MongoDB connection setup using mongoose"
+    },
+    //  Mongoose Model
+    "Mongoose Model": {
+        "prefix": "mongooseModel",
+        "body": [
+            "const mongoose = require('mongoose');",
+            "",
+            "const userSchema = new mongoose.Schema({",
+            "  name: { type: String, required: true },",
+            "  email: { type: String, required: true, unique: true },",
+            "  password: { type: String, required: true },",
+            "  createdAt: { type: Date, default: Date.now }",
+            "});",
+            "",
+            "module.exports = mongoose.model('User', userSchema);"
+        ],
+        "description": "Mongoose model for User"
+    },
+    //  Create Operation (Insert Data)
+    "Create Operation (Insert Data)": {
+        "prefix": "mongoCreate",
+        "body": [
+            "const User = require('./models/User');",
+            "",
+            "const createUser = async () => {",
+            "  const user = new User({",
+            "    name: 'John Doe',",
+            "    email: 'john@example.com',",
+            "    password: 'password123'",
+            "  });",
+            "",
+            "  try {",
+            "    await user.save();",
+            "    console.log('User created:', user);",
+            "  } catch (err) {",
+            "    console.log('Error creating user:', err);",
+            "  }",
+            "};",
+            "",
+            "createUser();"
+        ],
+        "description": "Insert new document in MongoDB collection"
+    },
+    //  Read Operation (Find Data)
+    "Read Operation (Find Data)": {
+        "prefix": "mongoRead",
+        "body": [
+            "const User = require('./models/User');",
+            "",
+            "const getAllUsers = async () => {",
+            "  try {",
+            "    const users = await User.find();",
+            "    console.log('All Users:', users);",
+            "  } catch (err) {",
+            "    console.log('Error fetching users:', err);",
+            "  }",
+            "};",
+            "",
+            "getAllUsers();"
+        ],
+        "description": "Fetch all documents from MongoDB collection"
+    },
+    //  Update Operation
+    "Update Operation": {
+        "prefix": "mongoUpdate",
+        "body": [
+            "const User = require('./models/User');",
+            "",
+            "const updateUser = async (userId) => {",
+            "  try {",
+            "    const updatedUser = await User.findByIdAndUpdate(userId, {",
+            "      name: 'Updated Name'",
+            "    }, { new: true });",
+            "    console.log('Updated User:', updatedUser);",
+            "  } catch (err) {",
+            "    console.log('Error updating user:', err);",
+            "  }",
+            "};",
+            "",
+            "updateUser('userId_here');"
+        ],
+        "description": "Update document in MongoDB by userId"
+    },
+    //  Delete Operation
+    "Delete Operation": {
+        "prefix": "mongoDelete",
+        "body": [
+            "const User = require('./models/User');",
+            "",
+            "const deleteUser = async (userId) => {",
+            "  try {",
+            "    const deletedUser = await User.findByIdAndDelete(userId);",
+            "    console.log('Deleted User:', deletedUser);",
+            "  } catch (err) {",
+            "    console.log('Error deleting user:', err);",
+            "  }",
+            "};",
+            "",
+            "deleteUser('userId_here');"
+        ],
+        "description": "Delete document in MongoDB by userId"
+    },
+    //  Aggregation
+    "Aggregation": {
+        "prefix": "mongoAggregation",
+        "body": [
+            "const User = require('./models/User');",
+            "",
+            "const getAggregatedData = async () => {",
+            "  try {",
+            "    const data = await User.aggregate([",
+            "      { $match: { name: 'John Doe' } },",
+            "      { $group: { _id: '$name', count: { $sum: 1 } } }",
+            "    ]);",
+            "    console.log('Aggregated Data:', data);",
+            "  } catch (err) {",
+            "    console.log('Error aggregating data:', err);",
+            "  }",
+            "};",
+            "",
+            "getAggregatedData();"
+        ],
+        "description": "Aggregation in MongoDB to group and filter data"
+    },
+    //  Indexes in MongoDB
+    "Indexes in MongoDB": {
+        "prefix": "mongoIndex",
+        "body": [
+            "const mongoose = require('mongoose');",
+            "",
+            "const userSchema = new mongoose.Schema({",
+            "  name: { type: String, required: true },",
+            "  email: { type: String, required: true, unique: true },",
+            "  createdAt: { type: Date, default: Date.now }",
+            "});",
+            "",
+            "userSchema.index({ email: 1 });", // Create index on email field
+            "",
+            "module.exports = mongoose.model('User', userSchema);"
+        ],
+        "description": "Creating indexes in MongoDB schema"
+    },
+    //  Schema Validation
+    "Schema Validation": {
+        "prefix": "mongoSchemaValidation",
+        "body": [
+            "const mongoose = require('mongoose');",
+            "",
+            "const userSchema = new mongoose.Schema({",
+            "  name: {",
+            "    type: String,",
+            "    required: [true, 'Name is required']",
+            "  },",
+            "  email: {",
+            "    type: String,",
+            "    required: true,",
+            "    unique: true",
+            "  },",
+            "  password: {",
+            "    type: String,",
+            "    required: true,",
+            "    minlength: [6, 'Password must be at least 6 characters long']",
+            "  }",
+            "});",
+            "",
+            "module.exports = mongoose.model('User', userSchema);"
+        ],
+        "description": "Schema validation with custom messages in Mongoose"
+    },
+    //  Populate in MongoDB
+    "Populate in MongoDB": {
+        "prefix": "mongoPopulate",
+        "body": [
+            "const mongoose = require('mongoose');",
+            "",
+            "const orderSchema = new mongoose.Schema({",
+            "  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },",
+            "  total: Number",
+            "});",
+            "",
+            "const Order = mongoose.model('Order', orderSchema);",
+            "",
+            "const populateOrder = async () => {",
+            "  try {",
+            "    const order = await Order.findOne({}).populate('userId');",
+            "    console.log('Order with populated user:', order);",
+            "  } catch (err) {",
+            "    console.log('Error populating data:', err);",
+            "  }",
+            "};",
+            "",
+            "populateOrder();"
+        ],
+        "description": "Using populate to join related data in MongoDB"
+    },
+    //  Find with Query Filters
+    "Find with Query Filters": {
+        "prefix": "mongoFindQuery",
+        "body": [
+            "const User = require('./models/User');",
+            "",
+            "const findUsersByQuery = async () => {",
+            "  try {",
+            "    const users = await User.find({ name: 'John Doe' }).exec();",
+            "    console.log('Filtered Users:', users);",
+            "  } catch (err) {",
+            "    console.log('Error finding users:', err);",
+            "  }",
+            "};",
+            "",
+            "findUsersByQuery();"
+        ],
+        "description": "Find documents by query filters"
+    },
+    //  Transactions with Session
+    "MongoDB Transaction": {
+        "prefix": "mongoTransaction",
+        "body": [
+            "const mongoose = require('mongoose');",
+            "",
+            "const session = await mongoose.startSession();",
+            "session.startTransaction();",
+            "try {",
+            "  await ${1:ModelOne}.updateOne(${2:filter1}, ${3:update1}, { session });",
+            "  await ${4:ModelTwo}.updateOne(${5:filter2}, ${6:update2}, { session });",
+            "  await session.commitTransaction();",
+            "} catch (err) {",
+            "  await session.abortTransaction();",
+            "  throw err;",
+            "} finally {",
+            "  session.endSession();",
+            "}"
+        ],
+        "description": "MongoDB transaction using mongoose session"
+    },
+    //  Bulk Write Operations
+    "MongoDB Bulk Write": {
+        "prefix": "mongoBulkWrite",
+        "body": [
+            "await ${1:Model}.bulkWrite([",
+            "  { insertOne: { document: ${2:doc} } },",
+            "  { updateOne: { filter: ${3:filter}, update: ${4:update}, upsert: ${5:true} } },",
+            "  { deleteOne: { filter: ${6:filterToDelete} } }",
+            "]);"
+        ],
+        "description": "Perform multiple operations efficiently with bulkWrite"
+    },
+    //  TTL Index Example
+    "MongoDB TTL Index": {
+        "prefix": "mongoTTLIndex",
+        "body": [
+            "const mongoose = require('mongoose');",
+            "",
+            "const sessionSchema = new mongoose.Schema({",
+            "  createdAt: { type: Date, default: Date.now, index: { expires: '${1:7d}' } },",
+            "  data: String",
+            "});",
+            "",
+            "module.exports = mongoose.model('Session', sessionSchema);"
+        ],
+        "description": "Create TTL index to auto-expire documents"
+    },
+    //  Upsert Example
+    "MongoDB Upsert": {
+        "prefix": "mongoUpsert",
+        "body": [
+            "await ${1:Model}.updateOne(${2:filter}, { $set: ${3:update} }, { upsert: true });"
+        ],
+        "description": "Update or insert a document with upsert"
+    },
+    //  Pagination (Skip/Limit)
+    "MongoDB Pagination": {
+        "prefix": "mongoPaginate",
+        "body": [
+            "const page = ${1:1};",
+            "const limit = ${2:10};",
+            "const skip = (page - 1) * limit;",
+            "const results = await ${3:Model}.find(${4:query}).skip(skip).limit(limit).lean();"
+        ],
+        "description": "Basic pagination using skip and limit"
+    },
+    //  Advanced Aggregation Pipeline
+    "MongoDB Advanced Aggregation": {
+        "prefix": "mongoAggAdvanced",
+        "body": [
+            "const pipeline = [",
+            "  { $match: ${1:match} },",
+            "  { $lookup: {",
+            "      from: '${2:otherCollection}',",
+            "      localField: '${3:localField}',",
+            "      foreignField: '${4:foreignField}',",
+            "      as: '${5:joined}'",
+            "  } },",
+            "  { $unwind: { path: '$${5:joined}', preserveNullAndEmptyArrays: true } },",
+            "  { $project: ${6:project} },",
+            "  { $facet: {",
+            "      data: [ { $skip: ${7:skip} }, { $limit: ${8:limit} } ],",
+            "      total: [ { $count: 'count' } ]",
+            "  } }",
+            "];",
+            "const result = await ${9:Model}.aggregate(pipeline);"
+        ],
+        "description": "Aggregation with $lookup, $unwind, $project, and $facet"
+    }
+}

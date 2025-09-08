@@ -1,0 +1,275 @@
+{
+  "CSS Reset": {
+    "prefix": "cssreset",
+    "body": [
+      "/* Normalize or Reset CSS */",
+      "* {",
+      "  margin: 0;",
+      "  padding: 0;",
+      "  box-sizing: border-box;",
+      "}",
+      "html, body {",
+      "  font-family: Arial, sans-serif;",
+      "  line-height: 1.5;",
+      "}"
+    ],
+    "description": "CSS Reset to remove default margin/padding"
+  },
+
+  "CSS Flexbox Container": {
+    "prefix": "flexcontainer",
+    "body": [
+      ".container {",
+      "  display: flex;",
+      "  justify-content: center;",
+      "  align-items: center;",
+      "  flex-direction: row;", 
+      "  flex-wrap: wrap;",
+      "}"
+    ],
+    "description": "Flexbox container with alignment and wrapping"
+  },
+
+  "CSS Flexbox Item": {
+    "prefix": "flexitem",
+    "body": [
+      ".item {",
+      "  flex: 1;",
+      "  margin: 10px;",
+      "  padding: 20px;",
+      "  text-align: center;",
+      "}"
+    ],
+    "description": "Flexbox item with flexible sizing"
+  },
+
+  "CSS Grid Layout": {
+    "prefix": "gridlayout",
+    "body": [
+      ".grid-container {",
+      "  display: grid;",
+      "  grid-template-columns: repeat(3, 1fr);",
+      "  gap: 10px;",
+      "}",
+      ".grid-item {",
+      "  padding: 20px;",
+      "  background-color: lightgrey;",
+      "  text-align: center;",
+      "}"
+    ],
+    "description": "CSS Grid layout with 3 equal columns"
+  },
+
+  "CSS Media Query": {
+    "prefix": "mediaquery",
+    "body": [
+      "@media (max-width: 768px) {",
+      "  .container {",
+      "    flex-direction: column;",
+      "  }",
+      "}"
+    ],
+    "description": "CSS Media Query for responsive design"
+  },
+
+  "CSS Box Model": {
+    "prefix": "boxmodel",
+    "body": [
+      ".box {",
+      "  width: 200px;",
+      "  height: 200px;",
+      "  padding: 20px;",
+      "  border: 5px solid #000;",
+      "  margin: 20px;",
+      "}"
+    ],
+    "description": "Understanding the CSS box model (padding, border, margin)"
+  },
+
+  "CSS Hover Effect": {
+    "prefix": "hovereffect",
+    "body": [
+      ".button {",
+      "  padding: 10px 20px;",
+      "  background-color: #3498db;",
+      "  color: white;",
+      "  border: none;",
+      "  border-radius: 5px;",
+      "  cursor: pointer;",
+      "  transition: background-color 0.3s;",
+      "}",
+      ".button:hover {",
+      "  background-color: #2980b9;",
+      "}"
+    ],
+    "description": "CSS Hover effect for buttons"
+  },
+
+  "CSS Transition": {
+    "prefix": "transition",
+    "body": [
+      ".box {",
+      "  width: 100px;",
+      "  height: 100px;",
+      "  background-color: red;",
+      "  transition: width 0.5s, height 0.5s;",
+      "}",
+      ".box:hover {",
+      "  width: 200px;",
+      "  height: 200px;",
+      "}"
+    ],
+    "description": "CSS Transition effect on hover"
+  },
+
+  "CSS Animation": {
+    "prefix": "animation",
+    "body": [
+      "@keyframes example {",
+      "  0% { transform: translateX(0); }",
+      "  50% { transform: translateX(200px); }",
+      "  100% { transform: translateX(0); }",
+      "}",
+      ".box {",
+      "  width: 100px;",
+      "  height: 100px;",
+      "  background-color: green;",
+      "  animation: example 3s infinite;",
+      "}"
+    ],
+    "description": "CSS animation with `@keyframes`"
+  },
+
+  "CSS Text Shadow": {
+    "prefix": "textshadow",
+    "body": [
+      ".text {",
+      "  font-size: 36px;",
+      "  color: #2c3e50;",
+      "  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);",
+      "}"
+    ],
+    "description": "CSS Text shadow effect"
+  },
+
+  "CSS Box Shadow": {
+    "prefix": "boxshadow",
+    "body": [
+      ".box {",
+      "  width: 300px;",
+      "  height: 300px;",
+      "  background-color: #f0f0f0;",
+      "  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);",
+      "}"
+    ],
+    "description": "CSS Box shadow effect"
+  },
+
+  "CSS Border Radius": {
+    "prefix": "borderradius",
+    "body": [
+      ".rounded-box {",
+      "  width: 200px;",
+      "  height: 200px;",
+      "  background-color: #ecf0f1;",
+      "  border-radius: 15px;",
+      "}"
+    ],
+    "description": "CSS Border radius for rounded corners"
+  },
+
+  "CSS Custom Properties (Variables)": {
+    "prefix": "cssvariables",
+    "body": [
+      ":root {",
+      "  --primary-color: #3498db;",
+      "  --secondary-color: #2ecc71;",
+      "}",
+      ".button {",
+      "  background-color: var(--primary-color);",
+      "  color: white;",
+      "  padding: 10px 20px;",
+      "  border-radius: 5px;",
+      "}"
+    ],
+    "description": "CSS Custom Properties (Variables)"
+  },
+
+  "CSS Z-Index": {
+    "prefix": "zindex",
+    "body": [
+      ".box1 {",
+      "  position: relative;",
+      "  z-index: 1;",
+      "  background-color: red;",
+      "  width: 100px;",
+      "  height: 100px;",
+      "}",
+      ".box2 {",
+      "  position: relative;",
+      "  z-index: 2;",
+      "  background-color: blue;",
+      "  width: 100px;",
+      "  height: 100px;",
+      "}"
+    ],
+    "description": "CSS Z-index for layering elements"
+  },
+
+  "CSS Positioning (Absolute, Relative)": {
+    "prefix": "csspositioning",
+    "body": [
+      ".relative {",
+      "  position: relative;",
+      "  top: 10px;",
+      "  left: 20px;",
+      "}",
+      ".absolute {",
+      "  position: absolute;",
+      "  top: 10px;",
+      "  right: 20px;",
+      "}"
+    ],
+    "description": "CSS Positioning (absolute and relative)"
+  },
+  
+  "CSS Container Query": {
+    "prefix": "containerquery",
+    "body": [
+      "@container ${1:name} (min-width: ${2:500px}) {",
+      "  .${3:card} {",
+      "    grid-template-columns: 1fr 2fr;",
+      "  }",
+      "}"
+    ],
+    "description": "Container query for responsive components"
+  },
+  
+  "CSS Aspect Ratio": {
+    "prefix": "aspectratio",
+    "body": [
+      ".media {",
+      "  aspect-ratio: ${1:16/9};",
+      "  background: #ddd;",
+      "}"
+    ],
+    "description": "Maintain element aspect ratio"
+  },
+  
+  "CSS Dark Mode": {
+    "prefix": "darkmode",
+    "body": [
+      "@media (prefers-color-scheme: dark) {",
+      "  :root {",
+      "    --bg: #0b0f14;",
+      "    --fg: #e6edf3;",
+      "  }",
+      "  body {",
+      "    background: var(--bg);",
+      "    color: var(--fg);",
+      "  }",
+      "}"
+    ],
+    "description": "Dark mode using prefers-color-scheme"
+  }
+}

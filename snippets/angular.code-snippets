@@ -1,0 +1,270 @@
+{
+    // Angular Component
+    "Angular Component": {
+        "prefix": "ngcomp",
+        "body": [
+            "import { Component } from '@angular/core';",
+            "",
+            "@Component({",
+            "  selector: 'app-${1:componentName}',",
+            "  templateUrl: './${1:componentName}.component.html',",
+            "  styleUrls: ['./${1:componentName}.component.css']",
+            "})",
+            "export class ${1:ComponentName}Component {",
+            "  constructor() { }",
+            "}"
+        ],
+        "description": "Angular Component"
+    },
+    // Angular Service
+    "Angular Service": {
+        "prefix": "ngservice",
+        "body": [
+            "import { Injectable } from '@angular/core';",
+            "import { HttpClient } from '@angular/common/http';",
+            "",
+            "@Injectable({",
+            "  providedIn: 'root'",
+            "})",
+            "export class ${1:ServiceName}Service {",
+            "  constructor(private http: HttpClient) { }",
+            "  getData() {",
+            "    return this.http.get('${2:API_ENDPOINT}');",
+            "  }",
+            "}"
+        ],
+        "description": "Angular Service"
+    },
+    // Angular Module
+    "Angular Module": {
+        "prefix": "ngmodule",
+        "body": [
+            "import { NgModule } from '@angular/core';",
+            "import { CommonModule } from '@angular/common';",
+            "import { ${1:ComponentName}Component } from './${1:componentName}.component';",
+            "",
+            "@NgModule({",
+            "  declarations: [",
+            "    ${1:ComponentName}Component",
+            "  ],",
+            "  imports: [",
+            "    CommonModule",
+            "  ],",
+            "  exports: [${1:ComponentName}Component]",
+            "})",
+            "export class ${1:ComponentName}Module { }"
+        ],
+        "description": "Angular Module"
+    },
+    // Angular Directive
+    "Angular Directive": {
+        "prefix": "ngdirective",
+        "body": [
+            "import { Directive, ElementRef, Renderer2 } from '@angular/core';",
+            "",
+            "@Directive({",
+            "  selector: '[app${1:directiveName}]'",
+            "})",
+            "export class ${1:DirectiveName}Directive {",
+            "  constructor(private el: ElementRef, private renderer: Renderer2) {",
+            "    this.renderer.setStyle(this.el.nativeElement, 'color', 'red');",
+            "  }",
+            "}"
+        ],
+        "description": "Angular Directive"
+    },
+    // Angular Pipe
+    "Angular Pipe": {
+        "prefix": "ngpipe",
+        "body": [
+            "import { Pipe, PipeTransform } from '@angular/core';",
+            "",
+            "@Pipe({",
+            "  name: '${1:pipeName}'",
+            "})",
+            "export class ${1:PipeName}Pipe implements PipeTransform {",
+            "  transform(value: any, ...args: any[]): any {",
+            "    return value | uppercase;",
+            "  }",
+            "}"
+        ],
+        "description": "Angular Pipe"
+    },
+    // Angular Routing Setup
+    "Angular Routing Setup": {
+        "prefix": "ngroute",
+        "body": [
+            "import { NgModule } from '@angular/core';",
+            "import { RouterModule, Routes } from '@angular/router';",
+            "import { ${1:ComponentName}Component } from './${1:componentName}/${1:componentName}.component';",
+            "",
+            "const routes: Routes = [",
+            "  { path: '', component: ${1:ComponentName}Component },",
+            "];",
+            "",
+            "@NgModule({",
+            "  imports: [RouterModule.forRoot(routes)],",
+            "  exports: [RouterModule]",
+            "})",
+            "export class ${1:RoutingModule} { }"
+        ],
+        "description": "Angular Routing Setup"
+    },
+    // Angular HTTP Request
+    "Angular HTTP Request": {
+        "prefix": "nghttp",
+        "body": [
+            "import { HttpClient } from '@angular/common/http';",
+            "import { Injectable } from '@angular/core';",
+            "",
+            "@Injectable()",
+            "export class ${1:ServiceName} {",
+            "  constructor(private http: HttpClient) { }",
+            "",
+            "  getData() {",
+            "    return this.http.get('${2:API_URL}');",
+            "  }",
+            "}"
+        ],
+        "description": "Angular HTTP GET request"
+    },
+    // Angular FormGroup Setup (Reactive Forms)
+    "Angular FormGroup (Reactive Forms)": {
+        "prefix": "ngformgroup",
+        "body": [
+            "import { Component } from '@angular/core';",
+            "import { FormGroup, FormControl, Validators } from '@angular/forms';",
+            "",
+            "@Component({",
+            "  selector: 'app-${1:formName}',",
+            "  templateUrl: './${1:formName}.component.html',",
+            "  styleUrls: ['./${1:formName}.component.css']",
+            "})",
+            "export class ${1:FormName}Component {",
+            "  ${1:formName}Form = new FormGroup({",
+            "    name: new FormControl('', [Validators.required]),",
+            "    email: new FormControl('', [Validators.required, Validators.email])",
+            "  });",
+            "}"
+        ],
+        "description": "Angular FormGroup for Reactive Forms"
+    },
+    // Angular ngOnInit Lifecycle Hook
+    "Angular ngOnInit Lifecycle Hook": {
+        "prefix": "ngoninit",
+        "body": [
+            "import { Component, OnInit } from '@angular/core';",
+            "",
+            "@Component({",
+            "  selector: 'app-${1:componentName}',",
+            "  templateUrl: './${1:componentName}.component.html',",
+            "  styleUrls: ['./${1:componentName}.component.css']",
+            "})",
+            "export class ${1:ComponentName}Component implements OnInit {",
+            "  constructor() { }",
+            "",
+            "  ngOnInit(): void {",
+            "    // Initialization code here",
+            "  }",
+            "}"
+        ],
+        "description": "Angular ngOnInit Lifecycle Hook"
+    },
+    // Angular ngFor Loop
+    "Angular ngFor Loop": {
+        "prefix": "ngfor",
+        "body": [
+            "<div *ngFor=\"let item of ${1:items}\">",
+            "  {{ item }}",
+            "</div>"
+        ],
+        "description": "Angular ngFor loop"
+    },
+    // Angular ngIf Condition
+    "Angular ngIf Condition": {
+        "prefix": "ngif",
+        "body": [
+            "<div *ngIf=\"${1:condition}\">",
+            "  <!-- Content here -->",
+            "</div>"
+        ],
+        "description": "Angular ngIf condition"
+    },
+    // Angular Standalone Component
+    "Angular Standalone Component": {
+        "prefix": "ngstandalone",
+        "body": [
+            "import { Component } from '@angular/core';",
+            "",
+            "@Component({",
+            "  selector: 'app-${1:name}',",
+            "  standalone: true,",
+            "  template: '<div>${2:Content}</div>'",
+            "})",
+            "export class ${3:Name}Component {}"
+        ],
+        "description": "Angular v15+ standalone component"
+    },
+    // Angular bootstrapApplication
+    "Angular bootstrapApplication": {
+        "prefix": "ngbootstrapapp",
+        "body": [
+            "import { bootstrapApplication } from '@angular/platform-browser';",
+            "import { ${1:AppComponent} } from './app/${2:app.component}';",
+            "",
+            "bootstrapApplication(${1:AppComponent}).catch(err => console.error(err));"
+        ],
+        "description": "Bootstrap app without NgModule"
+    },
+    // Angular HTTP Interceptor
+    "Angular HTTP Interceptor": {
+        "prefix": "nginterceptor",
+        "body": [
+            "import { Injectable } from '@angular/core';",
+            "import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';",
+            "import { Observable } from 'rxjs';",
+            "",
+            "@Injectable()",
+            "export class ${1:AuthInterceptor} implements HttpInterceptor {",
+            "  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {",
+            "    const cloned = req.clone({ setHeaders: { Authorization: 'Bearer ${2:token}' } });",
+            "    return next.handle(cloned);",
+            "  }",
+            "}"
+        ],
+        "description": "HTTP interceptor template"
+    },
+    // Angular Route Guard
+    "Angular Route Guard": {
+        "prefix": "ngguard",
+        "body": [
+            "import { Injectable } from '@angular/core';",
+            "import { CanActivate, Router } from '@angular/router';",
+            "",
+            "@Injectable({ providedIn: 'root' })",
+            "export class ${1:AuthGuard} implements CanActivate {",
+            "  constructor(private router: Router) {}",
+            "  canActivate(): boolean {",
+            "    const ok = ${2:condition};",
+            "    if (!ok) this.router.navigateByUrl('/login');",
+            "    return ok;",
+            "  }",
+            "}"
+        ],
+        "description": "Simple route guard"
+    },
+    // Angular Reactive FormBuilder
+    "Angular FormBuilder": {
+        "prefix": "ngformbuilder",
+        "body": [
+            "import { FormBuilder, Validators } from '@angular/forms';",
+            "",
+            "constructor(private fb: FormBuilder) {}",
+            "form = this.fb.group({",
+            "  name: ['', Validators.required],",
+            "  email: ['', [Validators.required, Validators.email]],",
+            "});"
+        ],
+        "description": "Reactive form using FormBuilder"
+    }
+}

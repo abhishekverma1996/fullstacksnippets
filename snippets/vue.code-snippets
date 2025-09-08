@@ -1,0 +1,377 @@
+{
+  //  Vue Component Setup
+  "Vue Component": {
+    "prefix": "vuecomponent",
+    "body": [
+      "export default {",
+      "  name: '${1:ComponentName}',",
+      "  data() {",
+      "    return { ${2:data}: ${3:value} };",
+      "  },",
+      "  methods: {",
+      "    ${4:methodName}() {",
+      "      // method logic",
+      "    }",
+      "  }",
+      "};"
+    ],
+    "description": "Vue Component Structure //vuecomponent"
+  },
+
+  //  Vue Template Structure
+  "Vue Template": {
+    "prefix": "vuetemplate",
+    "body": [
+      "<template>",
+      "  <div class=\"${1:container}\">",
+      "    <p>{{ ${2:text} }}</p>",
+      "  </div>",
+      "</template>"
+    ],
+    "description": "Vue Template Structure //vuetemplate"
+  },
+  
+  //  Vue <script setup>
+  "Vue Script Setup": {
+    "prefix": "vuesetup",
+    "body": [
+      "<script setup>",
+      "import { ref, computed, onMounted } from 'vue';",
+      "",
+      "const ${1:count} = ref(0);",
+      "const ${2:doubled} = computed(() => ${1:count}.value * 2);",
+      "onMounted(() => {",
+      "  ${3:// logic}",
+      "});",
+      "</script>"
+    ],
+    "description": "Vue 3 <script setup> with refs and lifecycle"
+  },
+  
+  //  Vue Composition API
+  "Vue Composition API": {
+    "prefix": "vuecomposition",
+    "body": [
+      "import { ref, reactive, computed, watch, onMounted } from 'vue';",
+      "",
+      "export default {",
+      "  setup() {",
+      "    const ${1:state} = reactive({ ${2:key}: ${3:value} });",
+      "    const ${4:count} = ref(0);",
+      "    const ${5:doubled} = computed(() => ${4:count}.value * 2);",
+      "    watch(${4:count}, (n, o) => { ${6:// logic} });",
+      "    onMounted(() => { ${7:// logic} });",
+      "    return { ${1:state}, ${4:count}, ${5:doubled} };",
+      "  }",
+      "};"
+    ],
+    "description": "Composition API setup function"
+  },
+  
+  //  Vue Props/Emits
+  "Vue Props Emits": {
+    "prefix": "vuepropsemits",
+    "body": [
+      "<script setup lang=\"ts\">",
+      "const props = defineProps<{ ${1:name}: ${2:string} }>();",
+      "const emit = defineEmits<{ (e: 'update', value: ${2:string}): void }>();",
+      "</script>"
+    ],
+    "description": "defineProps and defineEmits with TS"
+  },
+  
+  //  Vue Router v4
+  "Vue Router": {
+    "prefix": "vuerouter",
+    "body": [
+      "import { createRouter, createWebHistory } from 'vue-router';",
+      "import ${1:Home} from './${1:Home}.vue';",
+      "",
+      "const routes = [",
+      "  { path: '/', component: ${1:Home} },",
+      "];",
+      "",
+      "export default createRouter({",
+      "  history: createWebHistory(),",
+      "  routes,",
+      "});"
+    ],
+    "description": "Vue Router v4 setup"
+  },
+  
+  //  Pinia Store
+  "Pinia Store": {
+    "prefix": "vuestorest",
+    "body": [
+      "import { defineStore } from 'pinia';",
+      "",
+      "export const use${1:Store} = defineStore('${2:key}', {",
+      "  state: () => ({ ${3:count}: 0 }),",
+      "  actions: {",
+      "    ${4:increment}() { this.${3:count}++; }",
+      "  },",
+      "});"
+    ],
+    "description": "Pinia store template"
+  }
+
+  //  Vue v-bind Directive
+  "Vue v-bind": {
+    "prefix": "vuevbind",
+    "body": [
+      "<div v-bind:class=\"{ '${1:className}': ${2:condition} }\">",
+      "  ${3:Content}",
+      "</div>"
+    ],
+    "description": "Vue v-bind Directive //vuevbind"
+  },
+
+  //  Vue v-for Directive (Looping)
+  "Vue v-for": {
+    "prefix": "vuevfor",
+    "body": [
+      "<ul>",
+      "  <li v-for=\"(${1:item}, ${2:index}) in ${3:array}\" :key=\"${1:item.id}\">",
+      "    {{ ${1:item} }}",
+      "  </li>",
+      "</ul>"
+    ],
+    "description": "Vue v-for Directive //vuevfor"
+  },
+
+  //  Vue v-if Directive
+  "Vue v-if": {
+    "prefix": "vuevif",
+    "body": [
+      "<div v-if=\"${1:condition}\">",
+      "  ${2:Content when true}",
+      "</div>"
+    ],
+    "description": "Vue v-if Directive //vuevif"
+  },
+
+  //  Vue v-model (Two-way Binding)
+  "Vue v-model": {
+    "prefix": "vuevmodel",
+    "body": [
+      "<input v-model=\"${1:data}\" />"
+    ],
+    "description": "Vue v-model Directive //vuevmodel"
+  },
+
+  //  Vue Computed Property
+  "Vue Computed": {
+    "prefix": "vuecomputed",
+    "body": [
+      "computed: {",
+      "  ${1:computedProperty}() {",
+      "    return this.${2:data};",
+      "  }",
+      "}"
+    ],
+    "description": "Vue Computed Property //vuecomputed"
+  },
+
+  //  Vue Watcher
+  "Vue Watch": {
+    "prefix": "vuewatch",
+    "body": [
+      "watch: {",
+      "  ${1:variable}: function(newVal, oldVal) {",
+      "    // watcher logic",
+      "  }",
+      "}"
+    ],
+    "description": "Vue Watcher //vuewatch"
+  },
+
+  //  Vue Method
+  "Vue Method": {
+    "prefix": "vuemethod",
+    "body": [
+      "methods: {",
+      "  ${1:methodName}() {",
+      "    ${2:logic}",
+      "  }",
+      "}"
+    ],
+    "description": "Vue Method //vuemethod"
+  },
+
+  //  Vue Slot
+  "Vue Slot": {
+    "prefix": "vueslot",
+    "body": [
+      "<slot></slot>"
+    ],
+    "description": "Vue Slot //vueslot"
+  },
+
+  //  Vue Named Slot
+  "Vue Named Slot": {
+    "prefix": "vuenamedslot",
+    "body": [
+      "<slot name=\"${1:slotName}\"></slot>"
+    ],
+    "description": "Vue Named Slot //vuenamedslot"
+  },
+
+  //  Vue Lifecycle Hook - Mounted
+  "Vue Mounted": {
+    "prefix": "vuemounted",
+    "body": [
+      "mounted() {",
+      "  ${1:logic}",
+      "}"
+    ],
+    "description": "Vue Mounted Lifecycle Hook //vuemounted"
+  },
+
+  //  Vue v-show Directive
+  "Vue v-show": {
+    "prefix": "vuevshow",
+    "body": [
+      "<div v-show=\"${1:condition}\">",
+      "  ${2:Content}",
+      "</div>"
+    ],
+    "description": "Vue v-show Directive //vuevshow"
+  },
+
+  //  Vue Dynamic Component
+  "Vue Dynamic Component": {
+    "prefix": "vuedynamiccomponent",
+    "body": [
+      "<component :is=\"${1:componentName}\" />"
+    ],
+    "description": "Vue Dynamic Component //vuedynamiccomponent"
+  },
+
+  //  Vue Event Emitting
+  "Vue Custom Event": {
+    "prefix": "vueevent",
+    "body": [
+      "this.$emit('${1:eventName}', ${2:data});"
+    ],
+    "description": "Vue Custom Event Emitting //vueevent"
+  },
+
+  //  Vue $refs Usage
+  "Vue $refs": {
+    "prefix": "vuerefs",
+    "body": [
+      "<div ref=\"${1:elementName}\"></div>",
+      "mounted() {",
+      "  console.log(this.$refs.${1:elementName});",
+      "}"
+    ],
+    "description": "Vue $refs Usage //vuerefs"
+  },
+
+  //  Vue Provide/Inject
+  "Vue Provide/Inject": {
+    "prefix": "vueprovideinject",
+    "body": [
+      "provide('${1:key}', ${2:value});",
+      "inject: ['${1:key}']",
+      "data() {",
+      "  return {",
+      "    ${3:localValue}: this.${1:key}",
+      "  };",
+      "}"
+    ],
+    "description": "Vue Provide/Inject for Dependency Injection //vueprovideinject"
+  },
+
+  //  Vue Suspense
+  "Vue Suspense": {
+    "prefix": "vuesuspense",
+    "body": [
+      "<suspense>",
+      "  <template #default>",
+      "    ${1:Async Component}",
+      "  </template>",
+      "  <template #fallback>",
+      "    Loading...",
+      "  </template>",
+    "</suspense>"
+    ],
+    "description": "Vue Suspense //vuesuspense"
+  },
+
+  //  Vue Transition Group
+  "Vue Transition Group": {
+    "prefix": "vuetransitiongroup",
+    "body": [
+      "<transition-group name=\"fade\" tag=\"ul\">",
+      "  <li v-for=\"item in ${1:array}\" :key=\"item.id\" class=\"fade-item\">${2:item}</li>",
+      "</transition-group>"
+    ],
+    "description": "Vue Transition Group //vuetransitiongroup"
+  },
+
+  //  Vue Teleport
+  "Vue Teleport": {
+    "prefix": "vueteleport",
+    "body": [
+      "<teleport to=\"#${1:destination}\">",
+      "  ${2:content to be moved}",
+      "</teleport>"
+    ],
+    "description": "Vue Teleport //vueteleport"
+  },
+
+  //  Vue Watcher Deep
+  "Vue Watch Deep": {
+    "prefix": "vuewatchdeep",
+    "body": [
+      "watch: {",
+      "  ${1:variable}: {",
+      "    handler(newVal, oldVal) {",
+      "      // deep watcher logic",
+      "    },",
+      "    deep: true",
+      "  }",
+      "}"
+    ],
+    "description": "Vue Watcher Deep //vuewatchdeep"
+  },
+
+  //  Vue Mixins
+  "Vue Mixin": {
+    "prefix": "vuemixin",
+    "body": [
+      "const ${1:mixinName} = {",
+      "  data() {",
+      "    return { ${2:variable}: '${3:value}' };",
+      "  },",
+      "  methods: {",
+      "    ${4:methodName}() {",
+      "      // method logic",
+      "    }",
+      "  }",
+      "};",
+      "export default ${1:mixinName};"
+    ],
+    "description": "Vue Mixin //vuemixin"
+  },
+
+  //  Vue Provide/Inject (Child)
+  "Vue Provide/Inject Child": {
+    "prefix": "vueprovideinjectchild",
+    "body": [
+      "<template>",
+      "  <div>{{ injectedValue }}</div>",
+      "</template>",
+      "<script>",
+      "  inject: ['${1:key}'],",
+      "  data() {",
+      "    return {",
+      "      injectedValue: this.${1:key},",
+      "    };",
+      "  }",
+      "</script>"
+    ],
+    "description": "Vue Provide/Inject in Child //vueprovideinjectchild"
+  }
+}

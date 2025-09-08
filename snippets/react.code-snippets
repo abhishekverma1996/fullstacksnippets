@@ -1,0 +1,330 @@
+{
+  // ==============================
+  // 🔹 React Snippets (Complete)
+  // ==============================
+  
+  // Functional Component
+  "Functional Component": {
+    "prefix": "rfc",
+    "body": [
+      "import React, { useState, useEffect, useContext, useRef, useReducer, useMemo, useCallback, useLayoutEffect, useImperativeHandle } from 'react';",
+      "",
+      "const ${1:ComponentName} = () => {",
+      "  const [${2:value}, ${3:setValue}] = useState(${4:initialValue});",
+      "  const ${5:ref} = useRef(null);",
+      "  const ${6:contextValue} = useContext(${7:YourContext});",
+      "  const ${8:[state, dispatch]} = useReducer(${9:reducer}, ${10:initialState});",
+      "  const ${11:result} = useMemo(() => ${12:computeExpensiveValue}, [${13:dependencies}]);",
+      "  const ${14:callback} = useCallback(() => ${15:handleCallback}, [${16:dependencies}]);",
+      "  useEffect(() => {",
+      "    ${17:// side effect logic}",
+      "    return () => {",
+      "      ${18:// cleanup logic}",
+      "    };",
+      "  }, [${19:dependencies}]);",
+      "  useLayoutEffect(() => {",
+      "    ${20:// layout effect logic}",
+      "  }, [${21:dependencies}]);",
+      "  useImperativeHandle(${22:ref}, () => ({",
+      "    ${23:someMethod}",
+      "  }));",
+      "",
+      "  return (",
+      "    <div ref={${24:ref}}>",
+      "      ${25:Content}",
+      "    </div>",
+      "  );",
+      "};",
+      "",
+      "export default ${1:ComponentName};"
+    ],
+    "description": "Basic Functional Component"
+  },
+
+  // Class Component
+  "Class Component": {
+    "prefix": "rcc",
+    "body": [
+      "import React from 'react';",
+      "",
+      "class ${1:ComponentName} extends React.Component {",
+      "  constructor(props) {",
+      "    super(props);",
+      "    this.state = { ${2:state} };",
+      "  }",
+      "",
+      "  componentDidMount() {",
+      "    ${3:// logic here}",
+      "  }",
+      "",
+      "  render() {",
+      "    return (",
+      "      <div>",
+      "        ${4:Content}",
+      "      </div>",
+      "    );",
+      "  }",
+      "}",
+      "",
+      "export default ${1:ComponentName};"
+    ],
+    "description": "Basic Class Component"
+  },
+
+  // useState Hook
+  "useState Hook": {
+    "prefix": "us",
+    "body": [
+      "const [${1:value}, ${2:setValue}] = useState(${3:initialValue});"
+    ],
+    "description": "useState Hook"
+  },
+
+  // useEffect Hook
+  "useEffect Hook": {
+    "prefix": "ue",
+    "body": [
+      "useEffect(() => {",
+      "  ${1:// effect logic here}",
+      "  return () => {",
+      "    ${2:// cleanup logic here}",
+      "  };",
+      "}, [${3:dependencies}]);"
+    ],
+    "description": "useEffect Hook"
+  },
+
+  // useContext Hook
+  "useContext Hook": {
+    "prefix": "uc",
+    "body": [
+      "const ${1:value} = useContext(${2:YourContext});"
+    ],
+    "description": "useContext Hook"
+  },
+
+  // useRef Hook
+  "useRef Hook": {
+    "prefix": "urf",
+    "body": [
+      "const ${1:ref} = useRef(null);"
+    ],
+    "description": "useRef Hook"
+  },
+
+  // useReducer Hook
+  "useReducer Hook": {
+    "prefix": "urd",
+    "body": [
+      "const [${1:state}, ${2:dispatch}] = useReducer(${3:reducer}, ${4:initialState});"
+    ],
+    "description": "useReducer Hook"
+  },
+
+  // useMemo Hook
+  "useMemo Hook": {
+    "prefix": "um",
+    "body": [
+      "const ${1:result} = useMemo(() => ${2:expensiveComputation}, [${3:dependencies}]);"
+    ],
+    "description": "useMemo Hook"
+  },
+
+  // useCallback Hook
+  "useCallback Hook": {
+    "prefix": "ucb",
+    "body": [
+      "const ${1:callback} = useCallback(() => ${2:callbackFunction}, [${3:dependencies}]);"
+    ],
+    "description": "useCallback Hook"
+  },
+
+  // useLayoutEffect Hook
+  "useLayoutEffect Hook": {
+    "prefix": "ule",
+    "body": [
+      "useLayoutEffect(() => {",
+      "  ${1:// layout effect logic}",
+      "}, [${2:dependencies}]);"
+    ],
+    "description": "useLayoutEffect Hook"
+  },
+
+  // useImperativeHandle Hook
+  "useImperativeHandle Hook": {
+    "prefix": "uih",
+    "body": [
+      "useImperativeHandle(${1:ref}, () => ({",
+      "  ${2:someMethod}",
+      "}));"
+    ],
+    "description": "useImperativeHandle Hook"
+  },
+
+  // React Router - Route
+  "React Router Route": {
+    "prefix": "rrr",
+    "body": [
+      "import { Routes, Route } from 'react-router-dom';",
+      "",
+      "<Routes>",
+      "  <Route path=\"${1:/path}\" element={<${2:ComponentName} />} />",
+      "</Routes>"
+    ],
+    "description": "React Router Route"
+  },
+
+  // React Router - Link
+  "React Router Link": {
+    "prefix": "rrl",
+    "body": [
+      "import { Link } from 'react-router-dom';",
+      "",
+      "<Link to='${1:/path}'>${2:Link Text}</Link>"
+    ],
+    "description": "React Router Link"
+  },
+  
+  // React Router Hooks
+  "React Router Hooks": {
+    "prefix": "rrhooks",
+    "body": [
+      "import { useNavigate, useParams } from 'react-router-dom';",
+      "",
+      "const navigate = useNavigate();",
+      "const params = useParams();"
+    ],
+    "description": "React Router v6 hooks"
+  },
+  
+  // React Memo and ForwardRef
+  "React Memo ForwardRef": {
+    "prefix": "rmemoRef",
+    "body": [
+      "import React, { memo, forwardRef } from 'react';",
+      "",
+      "const ${1:Input} = memo(forwardRef<HTMLInputElement, ${2:Props}>((props, ref) => {",
+      "  return <input ref={ref} {...props} />;",
+      "}));"
+    ],
+    "description": "memo + forwardRef pattern"
+  },
+  
+  // React Custom Hook Template
+  "React Custom Hook": {
+    "prefix": "rch",
+    "body": [
+      "import { useEffect, useState } from 'react';",
+      "",
+      "export function ${1:useSomething}(${2:deps}) {",
+      "  const [${3:state}, ${4:setState}] = useState(${5:init});",
+      "  useEffect(() => {",
+      "    ${6:logic}",
+      "  }, [${2:deps}]);",
+      "  return ${3:state};",
+      "}"
+    ],
+    "description": "Custom hook template"
+  },
+  
+  // Newer React Hooks
+  "React New Hooks": {
+    "prefix": "rnewhooks",
+    "body": [
+      "const id = useId();",
+      "const [isPending, startTransition] = useTransition();",
+      "const deferred = useDeferredValue(${1:value});"
+    ],
+    "description": "useId, useTransition, useDeferredValue"
+  },
+
+  // PropTypes Validation
+  "PropTypes Validation": {
+    "prefix": "pt",
+    "body": [
+      "import PropTypes from 'prop-types';",
+      "",
+      "${1:ComponentName}.propTypes = {",
+      "  ${2:propName}: PropTypes.${3:string|number|array|object|bool}.isRequired",
+      "};"
+    ],
+    "description": "PropTypes for Validation"
+  },
+
+  // Error Boundary
+  "Error Boundary": {
+    "prefix": "eb",
+    "body": [
+      "class ErrorBoundary extends React.Component {",
+      "  constructor(props) {",
+      "    super(props);",
+      "    this.state = { hasError: false };",
+      "  }",
+      "",
+      "  static getDerivedStateFromError(error) {",
+      "    return { hasError: true };",
+      "  }",
+      "",
+      "  componentDidCatch(error, info) {",
+      "    logErrorToMyService(error, info);",
+      "  }",
+      "",
+      "  render() {",
+      "    if (this.state.hasError) {",
+      "      return <h1>Something went wrong.</h1>;",
+      "    }",
+      "    return this.props.children;",
+      "  }",
+      "}",
+      "",
+      "export default ErrorBoundary;"
+    ],
+    "description": "Error Boundary for React"
+  },
+
+  // Suspense and Lazy Loading
+  "Suspense and Lazy Loading": {
+    "prefix": "sl",
+    "body": [
+      "const ${1:LazyComponent} = React.lazy(() => import('${2:./${ComponentName}}'));",
+      "",
+      "<Suspense fallback={<div>Loading...</div>}>",
+      "  <${1:LazyComponent} />",
+      "</Suspense>"
+    ],
+    "description": "React Suspense with Lazy Loading"
+  },
+
+  // React Context - Provider
+  "React Context Provider": {
+    "prefix": "rcp",
+    "body": [
+      "const ${1:ContextName} = React.createContext();",
+      "",
+      "const ${2:ComponentName} = ({ children }) => {",
+      "  const ${3:value} = ${4:useState('some value')};",
+      "  return (",
+      "    <${1:ContextName}.Provider value={${3:value}}>",
+      "      {children}",
+      "    </${1:ContextName}.Provider>",
+      "  );",
+      "};"
+    ],
+    "description": "React Context Provider"
+  },
+
+  // React Context - Consumer
+  "React Context Consumer": {
+    "prefix": "rcc",
+    "body": [
+      "import { ${1:ContextName} } from './${2:ContextFile}';",
+      "",
+      "<${1:ContextName}.Consumer>",
+      "  {(${3:value}) => (",
+      "    <div>${3:value}</div>",
+      "  )}",
+      "</${1:ContextName}.Consumer>"
+    ],
+    "description": "React Context Consumer"
+  }
+}

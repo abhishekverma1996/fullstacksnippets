@@ -1,0 +1,209 @@
+{
+    // SASS Variable
+    "SASS Variable": {
+        "prefix": "sassvar",
+        "body": [
+            "$${1:variableName}: ${2:value};"
+        ],
+        "description": "SASS variable"
+    },
+    // SASS Mixin
+    "SASS Mixin": {
+        "prefix": "sassmixin",
+        "body": [
+            "@mixin ${1:mixinName} {",
+            "  ${2:properties}",
+            "}"
+        ],
+        "description": "SASS mixin"
+    },
+    // SASS Import
+    "SASS Import": {
+        "prefix": "sassimport",
+        "body": [
+            "@import '${1:filename}';"
+        ],
+        "description": "SASS import"
+    },
+    // SASS Nesting
+    "SASS Nesting": {
+        "prefix": "sassnest",
+        "body": [
+            "${1:parent} {",
+            "  ${2:child} {",
+            "    ${3:styles}",
+            "  }",
+            "}"
+        ],
+        "description": "SASS Nesting"
+    },
+    // SASS Extend
+    "SASS Extend": {
+        "prefix": "sassextend",
+        "body": [
+            "${1:.className} {@extend ${2:.baseClass};}"
+        ],
+        "description": "SASS Extend"
+    },
+    // SASS Placeholder Selector
+    "SASS Placeholder Selector": {
+        "prefix": "sassplaceholder",
+        "body": [
+            "%${1:placeholderName} {",
+            "  ${2:properties}",
+            "}"
+        ],
+        "description": "SASS placeholder selector (For extending)"
+    },
+    // SASS/SCSS Loop
+    "SASS Loop": {
+        "prefix": "sassloop",
+        "body": [
+            "@for $i from ${1:1} through ${2:10} {",
+            "  ${3:selector} #{$i} {",
+            "    ${4:property}: ${5:value};",
+            "  }",
+            "}"
+        ],
+        "description": "SASS loop example"
+    },
+    // SASS/SCSS If Condition
+    "SASS If Condition": {
+        "prefix": "sassif",
+        "body": [
+            "@if ${1:condition} {",
+            "  ${2:styles}",
+            "} @else {",
+            "  ${3:elseStyles}",
+            "}"
+        ],
+        "description": "SASS if/else conditional"
+    },
+    // SASS/SCSS Media Query
+    "SASS Media Query": {
+        "prefix": "sassmedia",
+        "body": [
+            "@media screen and (${1:max-width: 768px}) {",
+            "  ${2:styles}",
+            "}"
+        ],
+        "description": "SASS Media Query"
+    },
+    // SASS/SCSS Function
+    "SASS Function": {
+        "prefix": "sassfunction",
+        "body": [
+            "@function ${1:functionName}($${2:param}) {",
+            "  @return ${3:value};",
+            "}"
+        ],
+        "description": "SASS function"
+    },
+    // SASS/SCSS Keyframes
+    "SASS Keyframes": {
+        "prefix": "sasskeyframes",
+        "body": [
+            "@keyframes ${1:animationName} {",
+            "  from { ${2:styles} }",
+            "  to { ${3:styles} }",
+            "}"
+        ],
+        "description": "SASS keyframes animation"
+    },
+    // SASS Import All
+    "SASS Import All": {
+        "prefix": "sassimportall",
+        "body": [
+            "@import '${1:folderName}/*';"
+        ],
+        "description": "SASS import all files from a folder"
+    },
+    // SASS Map Example
+    "SASS Map Example": {
+        "prefix": "sassmap",
+        "body": [
+            "$${1:mapName}: (",
+            "  ${2:key1}: ${3:value1},",
+            "  ${4:key2}: ${5:value2}",
+            ");"
+        ],
+        "description": "SASS Map declaration"
+    },
+    // SASS Map Get Value
+    "SASS Map Get": {
+        "prefix": "sassmapget",
+        "body": [
+            "${1:mapName}(${2:key})"
+        ],
+        "description": "SASS Get Value from Map"
+    },
+    // SASS/SCSS Variables in Loop
+    "SASS Variables in Loop": {
+        "prefix": "sassvarloop",
+        "body": [
+            "$colors: red, green, blue, yellow;",
+            "@each $color in $colors {",
+            "  .color-#{$color} {",
+            "    color: $color;",
+            "  }",
+            "}"
+        ],
+        "description": "Loop through SASS variables"
+    },
+    // SASS/SCSS Placeholder Selector with Extend
+    "SASS Placeholder with Extend": {
+        "prefix": "sassplaceholderextend",
+        "body": [
+            "%${1:baseClass} {",
+            "  ${2:styles}",
+            "}",
+            "${3:.extendedClass} {@extend %${1:baseClass};}"
+        ],
+        "description": "Using placeholder selector with @extend"
+    },
+    // SCSS Module System (@use and @forward)
+    "SCSS Use Forward": {
+        "prefix": "sassuseforward",
+        "body": [
+            "// _colors.scss",
+            "$primary: ${1:#3498db};",
+            "",
+            "// _index.scss",
+            "@forward 'colors';",
+            "",
+            "// styles.scss",
+            "@use 'index' as *;",
+            "body { color: $primary; }"
+        ],
+        "description": "SCSS module system with @use and @forward"
+    },
+    // SCSS Mixin with Content
+    "SCSS Mixin Content": {
+        "prefix": "sassmixincontent",
+        "body": [
+            "@mixin ${1:card}($pad: ${2:1rem}) {",
+            "  padding: $pad;",
+            "  background: ${3:#fff};",
+            "  @content;",
+            "}",
+            ".card {",
+            "  @include ${1:card}(2rem) {",
+            "    border-radius: 8px;",
+            "  }",
+            "}"
+        ],
+        "description": "Mixin that accepts a content block"
+    },
+    // SCSS Color Functions
+    "SCSS Color Functions": {
+        "prefix": "sasscolorutils",
+        "body": [
+            "$base: ${1:#3498db};",
+            ".btn {",
+            "  background: lighten($base, 10%);",
+            "  &:hover { background: darken($base, 10%); }",
+            "}"
+        ],
+        "description": "Lighten/Darken helper usage"
+    }
+}

@@ -1,0 +1,130 @@
+{
+  // Type Alias
+  "Type Alias": {
+    "prefix": "typealias",
+    "body": [
+      "type ${1:TypeName} = {",
+      "  ${2:key}: ${3:valueType}",
+      "};"
+    ],
+    "description": "TypeScript type alias"
+  },
+  
+  // Interface
+  "Interface": {
+    "prefix": "iface",
+    "body": [
+      "interface ${1:InterfaceName} {",
+      "  ${2:prop}: ${3:type}",
+      "}"
+    ],
+    "description": "TypeScript interface"
+  },
+  
+  // Generic Function
+  "Generic Function": {
+    "prefix": "genfunc",
+    "body": [
+      "function ${1:identity}<T>(${2:value}: T): T {",
+      "  return ${2:value};",
+      "}"
+    ],
+    "description": "TypeScript generic function"
+  },
+  
+  // Enum
+  "Enum": {
+    "prefix": "tsenum",
+    "body": [
+      "enum ${1:EnumName} {",
+      "  ${2:Key} = '${3:Value}'",
+      "}"
+    ],
+    "description": "TypeScript enum"
+  },
+  
+  // Class
+  "Class": {
+    "prefix": "tsclass",
+    "body": [
+      "class ${1:ClassName} {",
+      "  constructor(${2:args}: ${3:Types}) {",
+      "    $0",
+      "  }",
+      "}"
+    ],
+    "description": "TypeScript class"
+  },
+  
+  // React FC with Props (TSX)
+  "React FC TSX": {
+    "prefix": "rfctsx",
+    "body": [
+      "import React from 'react';",
+      "",
+      "type ${1:Props} = {",
+      "  ${2:prop}: ${3:type}",
+      "};",
+      "",
+      "const ${4:ComponentName}: React.FC<${1:Props}> = (props) => {",
+      "  return (",
+      "    <div>${5:Content}</div>",
+      "  );",
+      "};",
+      "",
+      "export default ${4:ComponentName};"
+    ],
+    "description": "React functional component with typed props"
+  },
+  
+  // Union and Intersection Types
+  "Union Intersection": {
+    "prefix": "tsunioninter",
+    "body": [
+      "type ${1:A} = { ${2:a}: ${3:string} } | { ${4:b}: ${5:number} };",
+      "type ${6:B} = { ${7:x}: ${8:number} } & { ${9:y}: ${10:number} };"
+    ],
+    "description": "Union and intersection type examples"
+  },
+  
+  // Mapped Types
+  "Mapped Types": {
+    "prefix": "tsmapped",
+    "body": [
+      "type ${1:OptionsFlags}<T> = { [K in keyof T]: boolean };"
+    ],
+    "description": "Mapped type template"
+  },
+  
+  // Type Guards
+  "Type Guard": {
+    "prefix": "tsguard",
+    "body": [
+      "function ${1:isString}(value: unknown): value is string {",
+      "  return typeof value === 'string';",
+      "}"
+    ],
+    "description": "User-defined type guard"
+  },
+  
+  // Conditional Type with Infer
+  "Conditional Infer": {
+    "prefix": "tsinfer",
+    "body": [
+      "type ${1:ReturnTypeOf}<T> = T extends (...args: any[]) => infer R ? R : never;"
+    ],
+    "description": "Conditional type using infer"
+  },
+  
+  // Utility Types Examples
+  "Utility Types": {
+    "prefix": "tsutils",
+    "body": [
+      "type ${1:PickName} = Pick<${2:Type}, '${3:key}'>;",
+      "type ${4:OmitName} = Omit<${2:Type}, '${3:key}'>;",
+      "type ${5:ReadonlyName} = Readonly<${2:Type}>;",
+      "type ${6:RecordName} = Record<${7:Key}, ${8:Val}>;"
+    ],
+    "description": "Common utility types"
+  }
+}

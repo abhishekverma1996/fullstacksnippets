@@ -1,0 +1,76 @@
+{
+  "name": "full-stack-snippets",
+  "displayName": "Full Stack Snippets",
+  "description": "A collection of code snippets for full-stack development using MERN, Vue, Angular, TypeScript, MongoDB, CSS, and more.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "snippets",
+    "fullstack",
+    "html",
+    "css",
+    "scss",
+    "javascript",
+    "typescript",
+    "react",
+    "vue",
+    "angular",
+    "node",
+    "mongodb",
+    "graphql",
+    "mern"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "html",
+        "path": "./snippets/html.code-snippets"
+      },
+      {
+        "language": "css",
+        "path": "./snippets/css.code-snippets"
+      },
+      {
+        "language": "scss",
+        "path": "./snippets/scss.code-snippets"
+      },
+      {
+        "language": "graphql",
+        "path": "./snippets/graphql.code-snippets"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/javascript.code-snippets"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/typescript.code-snippets"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/react.code-snippets"
+      },
+      {
+        "language": "vue",
+        "path": "./snippets/vue.code-snippets"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/angular.code-snippets"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/nodejs.code-snippets"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/mongodb.code-snippets"
+      }
+    ]
+  }
+}

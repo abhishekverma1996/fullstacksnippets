@@ -1,0 +1,456 @@
+{
+  //console
+  "Console Log": {
+    "prefix": "clg",
+    "body": ["console.log('$1');", "$2"],
+    "description": "Console log statement"
+  },
+
+  //function
+  "Function Declaration": {
+    "prefix": "func",
+    "body": [
+      "function ${1:functionName}(${2:params}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Basic function declaration"
+  },
+
+  "Arrow Function": {
+    "prefix": "afunc",
+    "body": [
+      "const ${1:functionName} = (${2:params}) => {",
+      "  $0",
+      "};"
+    ],
+    "description": "Arrow function expression"
+  },
+
+  //closure
+  "Closure Example": {
+    "prefix": "closure",
+    "body": [
+      "function ${1:outer}() {",
+      "  let ${2:count} = 0;",
+      "  return function() {",
+      "    ${2}++;",
+      "    console.log(${2});",
+      "  };",
+      "}",
+      "const ${3:increment} = ${1}();",
+      "${3}();"
+    ],
+    "description": "Closure example"
+  },
+
+  //iife
+  "Immediately Invoked Function Expression (IIFE)": {
+    "prefix": "iife",
+    "body": [
+      "(function() {",
+      "  $0",
+      "})();"
+    ],
+    "description": "Immediately Invoked Function Expression"
+  },
+
+  //class
+  "Class Declaration": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ClassName} {",
+      "  constructor(${2:params}) {",
+      "    $0",
+      "  }",
+      "  ${3:methodName}() {",
+      "    ",
+      "  }",
+      "}"
+    ],
+    "description": "Class declaration"
+  },
+
+  "Class Extends": {
+    "prefix": "extends",
+    "body": [
+      "class ${1:Child} extends ${2:Parent} {",
+      "  constructor(${3:params}) {",
+      "    super(${3});",
+      "    $0",
+      "  }",
+      "}"
+    ],
+    "description": "Class inheritance"
+  },
+
+  //promise
+  "Promise": {
+    "prefix": "promise",
+    "body": [
+      "const ${1:promise} = new Promise((resolve, reject) => {",
+      "  if (${2:condition}) {",
+      "    resolve(${3:value});",
+      "  } else {",
+      "    reject(${4:error});",
+      "  }",
+      "});"
+    ],
+    "description": "Basic Promise"
+  },
+
+  "Async Await": {
+    "prefix": "async",
+    "body": [
+      "async function ${1:functionName}() {",
+      "  try {",
+      "    const ${2:result} = await ${3:asyncCall}();",
+      "    $0",
+      "  } catch (${4:error}) {",
+      "    console.error(${4});",
+      "  }",
+      "}"
+    ],
+    "description": "Async/Await with try/catch"
+  },
+
+  //array
+  "Array Map": {
+    "prefix": "map",
+    "body": [
+      "${1:array}.map((${2:item}) => {",
+      "  return $0;",
+      "});"
+    ],
+    "description": "Array map method"
+  },
+
+  "Array Filter": {
+    "prefix": "filter",
+    "body": [
+      "${1:array}.filter((${2:item}) => {",
+      "  return $0;",
+      "});"
+    ],
+    "description": "Array filter method"
+  },
+
+  "Array Reduce": {
+    "prefix": "reduce",
+    "body": [
+      "${1:array}.reduce((${2:accumulator}, ${3:item}) => {",
+      "  return $0;",
+      "}, ${4:initialValue});"
+    ],
+    "description": "Array reduce method"
+  },
+
+  "Array Destructuring": {
+    "prefix": "adestruct",
+    "body": [
+      "const [${1:first}, ${2:second}] = ${3:array};"
+    ],
+    "description": "Array destructuring"
+  },
+
+  "Object Destructuring": {
+    "prefix": "odestruct",
+    "body": [
+      "const { ${1:prop1}, ${2:prop2} } = ${3:object};"
+    ],
+    "description": "Object destructuring"
+  },
+
+  //dom
+  "Get Element By Id": {
+    "prefix": "getid",
+    "body": [
+      "document.getElementById('${1:id}');"
+    ],
+    "description": "Get element by ID"
+  },
+
+  "Query Selector": {
+    "prefix": "qs",
+    "body": [
+      "document.querySelector('${1:selector}');"
+    ],
+    "description": "Query selector"
+  },
+
+  "Add Event Listener": {
+    "prefix": "addevent",
+    "body": [
+      "element.addEventListener('${1:event}', (${2:e}) => {",
+      "  $0",
+      "});"
+    ],
+    "description": "Add event listener"
+  },
+
+  //utility
+  "Debounce Function": {
+    "prefix": "debounce",
+    "body": [
+      "function debounce(fn, delay) {",
+      "  let timer;",
+      "  return function(...args) {",
+      "    clearTimeout(timer);",
+      "    timer = setTimeout(() => {",
+      "      fn.apply(this, args);",
+      "    }, delay);",
+      "  };",
+      "}"
+    ],
+    "description": "Debounce function"
+  },
+
+  "Throttle Function": {
+    "prefix": "throttle",
+    "body": [
+      "function throttle(fn, limit) {",
+      "  let lastFunc;",
+      "  let lastRan;",
+      "  return function(...args) {",
+      "    if (!lastRan) {",
+      "      fn.apply(this, args);",
+      "      lastRan = Date.now();",
+      "    } else {",
+      "      clearTimeout(lastFunc);",
+      "      lastFunc = setTimeout(() => {",
+      "        if ((Date.now() - lastRan) >= limit) {",
+      "          fn.apply(this, args);",
+      "          lastRan = Date.now();",
+      "        }",
+      "      }, limit - (Date.now() - lastRan));",
+      "    }",
+      "  };",
+      "}"
+    ],
+    "description": "Throttle function"
+  },
+
+  "Try Catch Block": {
+    "prefix": "trycatch",
+    "body": [
+      "try {",
+      "  $1",
+      "} catch (${2:error}) {",
+      "  console.error(${2});",
+      "}"
+    ],
+    "description": "Try catch block"
+  },
+
+  //typeof
+  "Typeof Check": {
+    "prefix": "typeof",
+    "body": [
+      "typeof ${1:variable} === '${2:type}'"
+    ],
+    "description": "Typeof check"
+  },
+
+  //bindcallapply
+  "Bind Example": {
+    "prefix": "bind",
+    "body": [
+      "const boundFn = ${1:fn}.bind(${2:thisArg});"
+    ],
+    "description": "Bind function"
+  },
+
+  "Call Example": {
+    "prefix": "call",
+    "body": [
+      "${1:fn}.call(${2:thisArg}, ${3:args});"
+    ],
+    "description": "Call function"
+  },
+
+  "Apply Example": {
+    "prefix": "apply",
+    "body": [
+      "${1:fn}.apply(${2:thisArg}, [${3:args}]);"
+    ],
+    "description": "Apply function"
+  },
+
+  //localstorage
+  "LocalStorage Set": {
+    "prefix": "lsset",
+    "body": [
+      "localStorage.setItem('${1:key}', '${2:value}');"
+    ],
+    "description": "LocalStorage setItem"
+  },
+
+  "LocalStorage Get": {
+    "prefix": "lsget",
+    "body": [
+      "localStorage.getItem('${1:key}');"
+    ],
+    "description": "LocalStorage getItem"
+  },
+
+  //sessionstorage,
+  "SessionStorage Set": {
+    "prefix": "ssset",
+    "body": [
+      "sessionStorage.setItem('${1:key}', '${2:value}');"
+    ],
+    "description": "SessionStorage setItem"
+  },
+
+  "SessionStorage Get": {
+    "prefix": "ssget",
+    "body": [
+      "sessionStorage.getItem('${1:key}');"
+    ],
+    "description": "SessionStorage getItem"
+  },
+
+  //fetch
+  "Fetch API": {
+    "prefix": "fetch",
+    "body": [
+      "fetch('${1:url}')",
+      "  .then(response => response.json())",
+      "  .then(data => {",
+      "    $0",
+      "  })",
+      "  .catch(error => console.error(error));"
+    ],
+    "description": "Fetch API example"
+  },
+  
+  // modules
+  "ESM Import": {
+    "prefix": "imp",
+    "body": [
+      "import ${1:module} from '${2:package}';"
+    ],
+    "description": "ES module default import"
+  },
+  "ESM Export": {
+    "prefix": "exp",
+    "body": [
+      "export const ${1:name} = ${2:value};"
+    ],
+    "description": "ES module named export"
+  },
+  "Dynamic Import": {
+    "prefix": "dimp",
+    "body": [
+      "const ${1:mod} = await import('${2:./path}');"
+    ],
+    "description": "Dynamic import"
+  },
+  
+  // data structures
+  "Map Init": {
+    "prefix": "mapinit",
+    "body": [
+      "const ${1:map} = new Map([['${2:key}', ${3:value}]]);"
+    ],
+    "description": "Initialize a Map"
+  },
+  "Set Init": {
+    "prefix": "setinit",
+    "body": [
+      "const ${1:set} = new Set([${2:1}, ${3:2}]);"
+    ],
+    "description": "Initialize a Set"
+  },
+  
+  // operators
+  "Optional Chaining": {
+    "prefix": "optch",
+    "body": [
+      "${1:obj}?.${2:prop}?.(${3:args})"
+    ],
+    "description": "Optional chaining operator"
+  },
+  "Nullish Coalescing": {
+    "prefix": "nullish",
+    "body": [
+      "${1:value} ?? ${2:fallback}"
+    ],
+    "description": "Nullish coalescing operator"
+  },
+  
+  // objects
+  "Object Spread": {
+    "prefix": "ospread",
+    "body": [
+      "const ${1:newObj} = { ...${2:obj}, ${3:key}: ${4:value} };"
+    ],
+    "description": "Object spread syntax"
+  },
+  
+  // advanced language
+  "Generator Function": {
+    "prefix": "gen",
+    "body": [
+      "function* ${1:gen}() {",
+      "  yield ${2:value};",
+      "}"
+    ],
+    "description": "Generator function"
+  },
+  "Async Iterator": {
+    "prefix": "asynciter",
+    "body": [
+      "const ${1:iterable} = {",
+      "  async *[Symbol.asyncIterator]() {",
+      "    yield ${2:value};",
+      "  }",
+      "};"
+    ],
+    "description": "Async iterator"
+  },
+  "Proxy": {
+    "prefix": "proxy",
+    "body": [
+      "const ${1:proxy} = new Proxy(${2:target}, {",
+      "  get(t, p, r) { return Reflect.get(t, p, r); },",
+      "});"
+    ],
+    "description": "Proxy wrapper"
+  },
+  "Symbol": {
+    "prefix": "symbol",
+    "body": [
+      "const ${1:key} = Symbol('${2:desc}');"
+    ],
+    "description": "Create a Symbol"
+  },
+  "Private Field Class": {
+    "prefix": "pclass",
+    "body": [
+      "class ${1:Counter} {",
+      "  #${2:count} = 0;",
+      "  inc() { this.#${2:count}++; }",
+      "}"
+    ],
+    "description": "Class with private field"
+  },
+  
+  // utilities
+  "URL Builder": {
+    "prefix": "urlbuild",
+    "body": [
+      "const u = new URL('${1:https://example.com}');",
+      "u.searchParams.set('${2:key}', '${3:value}');",
+      "u.toString();"
+    ],
+    "description": "URL and URLSearchParams"
+  },
+  "Intl DateTime": {
+    "prefix": "intldate",
+    "body": [
+      "new Intl.DateTimeFormat('${1:en-US}', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());"
+    ],
+    "description": "Intl date/time formatting"
+  }
+}
